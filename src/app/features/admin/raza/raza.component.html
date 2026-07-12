@@ -1,0 +1,107 @@
+@if (cargaCompleta) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container mt-3">
+  <p-toast position="top-right" key="tc" />
+
+  <div class="row">
+    <div class="form-group col-12 col-md-8 row mx-0">
+      <div class="col-sm-6">
+        <label for="raza" class="col-form-label">Nombre Raza</label>
+        <input
+          id="raza"
+          type="text"
+          class="form-control"
+          maxlength="30"
+          placeholder="Ingrese nombre de la raza"
+          [(ngModel)]="nombre"
+        />
+      </div>
+
+      <div class="col-sm-6">
+        <label for="tipoMascota" class="col-form-label">Tipo Mascota</label>
+        <p-select
+          inputId="tipoMascota"
+          styleClass="w-100"
+          [filter]="true"
+          [options]="tiposMascota"
+          optionLabel="sNomTipo"
+          [(ngModel)]="tipoMascota"
+        />
+      </div>
+    </div>
+
+    <div class="form-group col-12 col-md-4">
+      <div class="btn btn-medisalud-primary" (click)="agregarRaza()">cargar</div>
+      @if (editar) {
+        <div class="btn btn-medisalud-primary ml-3" (click)="actualizarRaza()">
+          Actualizar
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="row d-flex justify-content-center w-75">
+  <p-table
+    #dt
+    sortMode="multiple"
+    dataKey="iIdRaza"
+    styleClass="ui-table-customers"
+    class="w-75"
+    [columns]="cols"
+    [value]="razas"
+    [paginator]="true"
+    [rows]="10"
+    [rowHover]="true"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="{first} a {last} de {totalRecords} datos"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [filterDelay]="0"
+    [globalFilterFields]="['sNomRaza']"
+  >
+    <ng-template #caption>
+      Razas
+      <div class="ui-table-globalfilter-container">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Busqueda"
+          (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+        />
+      </div>
+    </ng-template>
+
+    <ng-template #header let-columns>
+      <tr>
+        @for (col of columns; track col.nombre) {
+          <th [pSortableColumn]="col.nombre">
+            {{ col.header }}
+            <p-sortIcon [field]="col.nombre" />
+          </th>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-rowData let-columns="columns">
+      <tr [pSelectableRow]="rowData">
+        @for (col of columns; track col.nombre) {
+          <td (click)="razaSeleccionada(rowData)">
+            <div class="cortar-texto">{{ rowData[col.nombre] }}</div>
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="8" style="text-align: left">
+          No se encontraron Especialidades Agregadas.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

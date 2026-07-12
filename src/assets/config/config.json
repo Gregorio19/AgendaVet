@@ -1,0 +1,19 @@
+{
+  "Api_base": "https://srvagenda.vetoeste.cl/api/v1",
+  "Url_Imagen": "https://image.vetoeste.cl/",
+  "EmailApi_base": "https://emailapi.agendaveterinaria.cl",
+  "Api_extra": "",
+  "Mensaje_WhatsApp": {
+    "mostrar": true,
+    "titulo": "Información Importante",
+    "mensaje": "Se informa que las consultas de especialistas deben realizarse a través de WhatsApp +56991887304, nuestro equipo estará encantado de atenderte",
+    "numero_whatsapp": "+56991887304",
+    "duracion": 60000
+  },
+  "Maps": {
+    "apiKey": ""
+  },
+  "Links": {
+    "cancelacion": "https://www.agenda.vetoeste.cl/Cancelacion"
+  }
+}

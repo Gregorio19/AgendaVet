@@ -1,0 +1,185 @@
+// Estilos portados del datos-agenda.component.scss legacy.
+$green: #2d3e50;
+$green-light: #ecf3fd;
+$white: #ffffff;
+$gray-dark: #2a3837;
+$gray-light: #667f7f;
+$bg-icon: #c8cecd;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.agenda {
+  min-height: calc(100vh - 76px);
+
+  > .row {
+    min-height: calc(100vh - 76px);
+
+    .box-data {
+      background-color: $green-light;
+      border-right: 11px solid $green;
+      overflow-y: auto;
+
+      .resumen {
+        padding: 15px 0;
+        height: 100%;
+
+        .title-resumen {
+          h4 {
+            color: $gray-light;
+            margin-bottom: 0;
+          }
+
+          p {
+            font-family: Roboto, sans-serif;
+            font-weight: 300;
+            font-size: 12px;
+            line-height: 14px;
+            color: $gray-light;
+          }
+        }
+
+        .datos-paciente {
+          .form-group {
+            margin-bottom: 0.8rem;
+
+            &.form-text {
+              margin-bottom: 0.3rem;
+            }
+          }
+
+          label {
+            font-family: Roboto, sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 14px;
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.2em;
+            color: $gray-light;
+            margin-bottom: 0;
+          }
+
+          span {
+            font-family: Roboto, sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 19px;
+            display: flex;
+            align-items: center;
+            color: $gray-dark;
+          }
+
+          textarea {
+            font-family: Roboto, sans-serif;
+            font-weight: 300;
+            font-size: 12px;
+            line-height: 19px;
+            color: black;
+            box-shadow: 2px 2px 2px 0 $gray-dark;
+            border: none;
+            height: auto;
+          }
+
+          .div-outline {
+            background: $white;
+            box-shadow: 1px 1px 1px 0 $gray-dark;
+            box-sizing: border-box;
+            border-radius: 3px;
+            font-family: Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 19px;
+            display: flex;
+            align-items: center;
+            color: $gray-dark;
+            height: 35.16px;
+            position: relative;
+            padding: 0 10px;
+
+            .pi-times {
+              position: absolute;
+              right: 10px;
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+
+    .box-selected {
+      padding: 15px;
+
+      .user_icon {
+        width: 48px;
+        border-radius: 50%;
+        background-color: $bg-icon;
+      }
+
+      .doctor-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .nombre {
+          color: $gray-dark;
+          font-size: 14px;
+        }
+      }
+
+      .selectuser.user_icon {
+        width: 100%;
+        height: auto;
+      }
+
+      .user_selected {
+        h3 {
+          font-family: Roboto, sans-serif;
+          font-weight: 900;
+          font-size: 18px;
+          line-height: 21px;
+          color: $gray-dark;
+          width: 100%;
+          margin: 0;
+        }
+
+        h5 {
+          font-family: Roboto, sans-serif;
+          font-weight: 500;
+          font-size: 11px;
+          line-height: 13px;
+          letter-spacing: 0.2em;
+          color: $gray-light;
+          margin: 0 0 5px;
+        }
+
+        p {
+          font-size: 13px;
+          color: $gray-dark;
+        }
+      }
+    }
+  }
+}
+
+.map-placeholder {
+  height: 150px;
+  background: #dfe5ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667f7f;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .agenda > .row {
+    flex-direction: column-reverse;
+
+    .box-data {
+      border-right: none;
+      border-top: 11px solid $green;
+    }
+  }
+}

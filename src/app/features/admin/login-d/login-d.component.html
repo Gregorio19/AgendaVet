@@ -1,0 +1,41 @@
+<div class="container-agenda">
+  <div class="row container">
+    <p-toast position="top-right" key="tc" />
+
+    <div class="form-group col-12">
+      <span for="Usuario">Rut Doctor *</span>
+      <input
+        id="Usuario"
+        type="text"
+        class="form-control"
+        [(ngModel)]="usuario"
+        (blur)="onRutBlur()"
+      />
+    </div>
+
+    <div class="form-group col-12">
+      <span for="Contrasena">Contraseña *</span>
+      <input
+        id="Contrasena"
+        type="password"
+        class="form-control"
+        [(ngModel)]="contrasena"
+      />
+    </div>
+
+    <div class="col-12 text-center">
+      <button
+        type="button"
+        class="btn btn-medisalud-primary"
+        [disabled]="loading()"
+        (click)="ingresar()"
+      >
+        Ingresar
+      </button>
+    </div>
+
+    <div class="col-12 text-center mt-3">
+      <a routerLink="/Principal">Volver</a>
+    </div>
+  </div>
+</div>

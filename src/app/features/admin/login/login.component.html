@@ -1,0 +1,29 @@
+<p-toast position="top-right" key="tc" />
+
+<div class="container-agenda">
+  <div class="row container">
+    <div class="form-group col-12">
+      <span>Usuario *</span>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="usuario"
+      />
+    </div>
+
+    <div class="form-group col-12">
+      <span>Contraseña *</span>
+      <input
+        type="password"
+        class="form-control"
+        [(ngModel)]="contrasena"
+      />
+    </div>
+
+    <div class="col-12 text-center">
+      <button type="button" class="btn btn-medisalud-primary" (click)="loguear()">
+        Ingresar
+      </button>
+    </div>
+  </div>
+</div>

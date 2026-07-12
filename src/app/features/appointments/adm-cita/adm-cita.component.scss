@@ -1,0 +1,89 @@
+.back-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(117, 117, 117, 0.618);
+  z-index: 1000;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.btn-medisalud-primary {
+  color: #fff;
+  background-color: #2d3e50;
+  border-color: #2d3e50;
+}
+
+.verde {
+  color: #28a745;
+  cursor: pointer;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+:host ::ng-deep {
+  .w-100 {
+    width: 100%;
+  }
+
+  .ui-table-customers {
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.2),
+      0 1px 1px 0 rgba(0, 0, 0, 0.14),
+      0 2px 1px -1px rgba(0, 0, 0, 0.12);
+
+    .p-datatable-header {
+      padding: 12px;
+      border: 0;
+      background-color: #fff;
+      text-align: left;
+      font-size: 20px;
+    }
+
+    .p-datatable-thead > tr > th {
+      border: 0;
+      background-color: #2d3e50;
+      color: #fff;
+      text-align: left;
+    }
+
+    .p-datatable-tbody > tr {
+      &:nth-child(even) {
+        background-color: #ecf3fd;
+      }
+
+      > td {
+        border: 0;
+      }
+    }
+
+    .p-paginator {
+      padding: 1em;
+      border: 0;
+      background-color: #ecf3fd;
+    }
+
+    .p-paginator-page.p-paginator-page-selected {
+      background-color: #2d3e50;
+      color: #fff;
+    }
+
+    .ui-table-globalfilter-container {
+      float: right;
+
+      input {
+        width: 200px;
+      }
+    }
+  }
+}

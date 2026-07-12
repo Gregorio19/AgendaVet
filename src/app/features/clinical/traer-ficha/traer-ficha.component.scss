@@ -1,0 +1,13 @@
+@import '../../admin/especialidad/especialidad.component.scss';
+
+.w-100 {
+  width: 100%;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+:host ::ng-deep .w-100 {
+  width: 100%;
+}

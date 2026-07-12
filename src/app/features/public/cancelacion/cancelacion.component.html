@@ -1,0 +1,40 @@
+<p-toast position="top-right" key="tc" />
+
+<app-timeout />
+
+<div class="container-agenda flex-column">
+  <br />
+  <div class="row container mt-5">
+    <div class="form-group col-12 col">
+      <h2>Datos de Cita</h2>
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Rut de cliente *</span>
+      <span class="text-danger"> {{ rutErrorText }}</span>
+      <input
+        type="text"
+        class="form-control"
+        maxlength="12"
+        placeholder="Ingrese su RUT"
+        [(ngModel)]="rutPaciente"
+        (ngModelChange)="formateaRutInput()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Codigo de Cancelacion *</span>
+      <span class="text-danger"></span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Ingrese su codigo"
+        [(ngModel)]="codigoCancelacion"
+      />
+    </div>
+
+    <button type="button" class="btn-siguiente ml-auto" (click)="cancelaCita()">
+      <i class="pi pi-arrow-right"></i>
+    </button>
+  </div>
+</div>

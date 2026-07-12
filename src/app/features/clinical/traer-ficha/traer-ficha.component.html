@@ -1,0 +1,167 @@
+<div class="container mt-3">
+  @if (!imprimir) {
+    <div class="row">
+      <p-toast position="top-right" key="tc" />
+
+      <div class="form-group col-12 col-md-6">
+        <label for="doctores">Doctores</label>
+        <p-select
+          inputId="doctores"
+          styleClass="w-100"
+          [filter]="true"
+          [options]="doctores"
+          optionLabel="sNombre"
+          [(ngModel)]="doctor"
+        />
+      </div>
+
+      <div class="form-group col-12 col-md-6">
+        <label for="sucursales">Sucursusales</label>
+        <p-select
+          inputId="sucursales"
+          styleClass="w-100"
+          [filter]="true"
+          [options]="sucursales"
+          optionLabel="sNombre"
+          [(ngModel)]="sucursal"
+        />
+      </div>
+
+      <div class="form-group col-12 col-md-6">
+        <label for="clientes">Clientes</label>
+        <p-select
+          inputId="clientes"
+          styleClass="w-100"
+          [filter]="true"
+          [options]="clientes"
+          optionLabel="sRutCli"
+          [(ngModel)]="cliente"
+        />
+      </div>
+
+      <div class="form-group col-12 col-md-6">
+        <label for="Bono">Numero de Bono</label>
+        <input
+          id="Bono"
+          type="text"
+          class="form-control"
+          placeholder="Introduzca el Numero de bono"
+          [(ngModel)]="bono"
+        />
+      </div>
+
+      <div class="form-group col-12 col-md-6">
+        <label for="fechaI">Fecha Inicio Busqueda</label>
+        <p-datepicker
+          inputId="fechaI"
+          styleClass="medi_calendar"
+          panelStyleClass="medi_calendar--panel"
+          dateFormat="dd/mm/yy"
+          [showIcon]="true"
+          [(ngModel)]="fechaI"
+        />
+      </div>
+
+      <div class="form-group col-12 col-md-6">
+        <label for="fechaF">Fecha Fin de busqueda</label>
+        <p-datepicker
+          inputId="fechaF"
+          styleClass="medi_calendar"
+          panelStyleClass="medi_calendar--panel"
+          dateFormat="dd/mm/yy"
+          [showIcon]="true"
+          [(ngModel)]="fechaF"
+        />
+      </div>
+
+      <div class="form-group col-12">
+        <button type="button" class="btn btn-medisalud-primary" (click)="getAllCitas()">
+          Traer citas
+        </button>
+      </div>
+
+      @if (citas) {
+        <div class="w-100">
+          <p-table
+            #dt
+            sortMode="multiple"
+            dataKey="IdFicha"
+            styleClass="ui-table-customers"
+            [columns]="cols"
+            [value]="citas"
+            [paginator]="true"
+            [rows]="10"
+            [rowHover]="true"
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="{first} a {last} de {totalRecords} datos"
+            [rowsPerPageOptions]="[10, 25, 50]"
+            [filterDelay]="0"
+            [globalFilterFields]="[
+              'IdFicha',
+              'NombreCli',
+              'RutCli',
+              'NombreDoc',
+              'NombreSuc',
+              'NroBono',
+              'FechaFicha',
+              'HoraFicha',
+            ]"
+          >
+            <ng-template #caption>
+              Fichas clínicas
+              <div class="ui-table-globalfilter-container">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Busqueda"
+                  (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+                />
+              </div>
+            </ng-template>
+
+            <ng-template #header let-columns>
+              <tr>
+                @for (col of columns; track col.nombre) {
+                  <th [pSortableColumn]="col.nombre">
+                    {{ col.header }}
+                    <p-sortIcon [field]="col.nombre" />
+                  </th>
+                }
+              </tr>
+            </ng-template>
+
+            <ng-template #body let-rowData let-columns="columns">
+              <tr [pSelectableRow]="rowData">
+                @for (col of columns; track col.nombre) {
+                  <td (click)="fichaSeleccionada(rowData)">
+                    <span>{{ rowData[col.nombre] }}</span>
+                  </td>
+                }
+              </tr>
+            </ng-template>
+
+            <ng-template #emptymessage>
+              <tr>
+                <td colspan="8" style="text-align: left">
+                  Fichas no encontradas para esa fecha.
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      }
+    </div>
+  }
+
+  <div>
+    <app-crear-ficha
+      [modoVista]="modoVista"
+      [idFichaT]="idFichaT"
+      (impresion)="getDatosImpresion($event)"
+    />
+  </div>
+
+  <div class="mt-3">
+    <a routerLink="/DashBoard">Volver al panel</a>
+  </div>
+</div>

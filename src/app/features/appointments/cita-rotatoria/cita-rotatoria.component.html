@@ -1,0 +1,506 @@
+<p-toast position="top-right" key="tc" />
+
+@if (cargaCompleta()) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+@if (!mostrarAgenda) {
+  <div class="container-agenda justify-content-center">
+    @if (!crearCliente) {
+      <div class="row container mb-2">
+        <div class="form-group col-12">
+          <h3>Para comenzar ingrese el Rut del cliente</h3>
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <span>Rut *</span>
+          <span class="text-danger"> {{ rutValidoText }}</span>
+          <input
+            type="text"
+            class="form-control"
+            maxlength="12"
+            placeholder="Ingrese su RUT"
+            [(ngModel)]="rut"
+            (ngModelChange)="formateaRutInput()"
+            (blur)="compararCliente()"
+          />
+        </div>
+        @if (clienteEncontrado) {
+          <div class="form-group col-12 col-sm-6 mt-auto mb-4">
+            <span class="text-capitalize"> Cliente encontrado: <strong>{{ nombre }}</strong> </span>
+          </div>
+        }
+      </div>
+    }
+
+    @if (crearCliente) {
+      <div class="row container">
+        <div class="form-group col-12 col-sm-6">
+          <span>Rut *</span>
+          <span class="text-danger"> {{ rutValidoText }}</span>
+          <input
+            type="text"
+            class="form-control"
+            maxlength="12"
+            placeholder="Ingrese su RUT"
+            [(ngModel)]="rut"
+            (ngModelChange)="formateaRutInput()"
+            (blur)="compararCliente()"
+          />
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <span>Nombre *</span>
+          <span class="text-danger"> {{ nombreValidoText }}</span>
+          <input type="text" class="form-control" placeholder="Ingrese su nombre" [(ngModel)]="nombre" />
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <span>Fecha Nacimiento</span>
+          <span class="text-danger"> {{ fechaValidaText }}</span>
+          <p-datepicker
+            dateFormat="dd/mm/yy"
+            styleClass="w-100 medi_calendar"
+            panelStyleClass="medi_calendar--panel"
+            placeholder="Dia/Mes/año"
+            [(ngModel)]="fechaN"
+            [showIcon]="true"
+            [maxDate]="hoy"
+          />
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <div class="row mx-0">
+            <span class="col-12">Sexo</span>
+            <label class="form-check checkbox col-12 col-sm-4">
+              Masculino
+              <input type="radio" name="sexo" value="Masculino" [(ngModel)]="sexo" />
+              <span class="checkmark"></span>
+            </label>
+            <label class="form-check checkbox col-12 col-sm-4">
+              Femenino
+              <input type="radio" name="sexo" value="Femenino" [(ngModel)]="sexo" />
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <span>Dirección</span>
+          <span class="text-danger"> {{ direccionValidaText }}</span>
+          <input type="text" class="form-control" placeholder="Ingrese su direccion" [(ngModel)]="direccion" />
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <span>Teléfono</span>
+          <span class="text-danger"> {{ telefonoValidoText }}</span>
+          <input
+            type="text"
+            class="form-control"
+            maxlength="12"
+            placeholder="ingrese su telefono +56912345678"
+            [(ngModel)]="numTel"
+          />
+        </div>
+        <div class="form-group col-12 col-sm-6">
+          <span>Correo</span>
+          <span class="text-danger"> {{ emailValidoText }}</span>
+          <input type="text" class="form-control" placeholder="Ingrese su correo" [(ngModel)]="correo" />
+        </div>
+      </div>
+    }
+
+    <div class="row container mb-2">
+      <div class="form-group col-12">
+        <h2>Datos de Mascota</h2>
+      </div>
+
+      @if (mascotaEncontrada) {
+        <div class="form-group col-12 col-sm-12">
+          <span>Sus mascotas</span>
+          <p-select
+            styleClass="w-100"
+            [filter]="true"
+            [options]="mascotas"
+            optionLabel="sNomMascota"
+            [(ngModel)]="mascotaSelect"
+            (onChange)="llenarMascota()"
+          />
+        </div>
+      }
+
+      <div class="form-group col-12 col-sm-6">
+        <span>Nombre</span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Ingrese Nombre de su mascota"
+          [(ngModel)]="nombreMascota"
+        />
+      </div>
+
+      <div class="form-group col-12 col-sm-6">
+        <span>Tipo Mascota</span>
+        @if (rutValido) {
+          <p-select
+            styleClass="w-100"
+            [filter]="true"
+            [options]="tipos"
+            optionLabel="sNomTipo"
+            [(ngModel)]="tipoMas"
+            (onChange)="getRazasXTipo()"
+          />
+        }
+      </div>
+
+      <div class="form-group col-12 col-sm-6">
+        <span>Tamaño</span>
+        @if (rutValido) {
+          <p-select
+            styleClass="w-100"
+            [filter]="true"
+            [options]="tamanos"
+            optionLabel="sNomRaza"
+            [(ngModel)]="tamaMasc"
+          />
+        }
+      </div>
+
+      <div class="form-group col-12 col-sm-6">
+        <span>Raza</span>
+        @if (rutValido) {
+          <p-select
+            styleClass="w-100"
+            [filter]="true"
+            [options]="razas"
+            optionLabel="sNomRaza"
+            [(ngModel)]="razaMasc"
+          />
+        }
+      </div>
+
+      <div class="form-group col-12 col-sm-6">
+        <span>Fecha Nacimiento</span>
+        @if (rutValido) {
+          <p-datepicker
+            dateFormat="dd/mm/yy"
+            styleClass="w-100 medi_calendar"
+            panelStyleClass="medi_calendar--panel"
+            placeholder="Dia/Mes/año"
+            [(ngModel)]="fechaNMascota"
+            [showIcon]="true"
+            [maxDate]="hoy"
+          />
+        }
+      </div>
+
+      @if (!crearCliente) {
+        <button type="button" class="btn btn-medisalud-primary ml-auto" (click)="reserva()"> Continuar </button>
+      }
+      @if (crearCliente) {
+        <button type="button" class="btn btn-medisalud-primary ml-auto" (click)="agregarCliente()"> Agregar </button>
+      }
+    </div>
+  </div>
+}
+
+@if (mostrarAgenda && cliente) {
+  <div class="container-fluid agenda">
+    <div class="row">
+      <div class="col-12 col-md-3 box-data">
+        <div class="resumen">
+          <div class="title-resumen">
+            <h4>RESUMEN</h4>
+            <p>Datos del Cliente y datos seleccionados</p>
+          </div>
+          <div class="datos-paciente">
+            <div class="form-group form-text">
+              <label> CLIENTE </label>
+              <span> {{ cliente.nombre }} </span>
+            </div>
+            <div class="form-group form-text">
+              <label> RUT </label>
+              <span> {{ cliente.rut }} </span>
+            </div>
+            <div class="form-group form-text">
+              <label> Correo </label>
+              <span> {{ cliente.mail }} </span>
+            </div>
+            <div class="form-group form-text">
+              <label> Mascota </label>
+              <span> {{ cliente.NombreMasc }} </span>
+            </div>
+            <div class="form-group div-outline mt-2">
+              @if (especialidad) {
+                <span>{{ especialidad.sNomEsp }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="form-group div-outline">
+              @if (sucursal) {
+                <span>{{ sucursal.sNombre }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="form-group div-outline">
+              @if (doctor) {
+                <span>{{ doctor.nomDoc }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+
+            @if (rotatorioCita) {
+              @for (item of listaHoras; track $index) {
+                <div class="form-group row mx-0 fecharota">
+                  <div class="col-sm-3 col-form-label">Fecha:</div>
+                  <div class="div-outline col-sm-9 fecharotadiv">
+                    {{ item.Fecha }} {{ item.Hora }}
+                    <i class="pi pi-times" (click)="quitarHoraRotatoria($index)"></i>
+                  </div>
+                </div>
+              }
+            } @else {
+              <div class="form-group row mx-0 fecharota">
+                <label class="col-sm-3 col-form-label">Fecha:</label>
+                <div class="div-outline col-sm-9 fecharotadiv">
+                  @if (fechaSelect) {
+                    <span>{{ fechaSelect }}</span>
+                  }
+                </div>
+              </div>
+              <div class="form-group row mx-0">
+                <label class="col-sm-3 col-form-label">HORA:</label>
+                <div class="div-outline col-sm-9">
+                  @if (horaSelect) {
+                    <span>{{ horaSelect }}</span>
+                  }
+                  <i class="pi pi-times"></i>
+                </div>
+              </div>
+            }
+
+            @if (selecDoctor) {
+              <div class="form-group">
+                <textarea
+                  rows="5"
+                  class="form-control"
+                  placeholder="Escriba algun detalle opcional a saber de su mascota para esta cita"
+                  [(ngModel)]="descripcion"
+                ></textarea>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-9 box-selected">
+        <div class="row mx-0">
+          <div class="col-12 col-md-6">
+            <div class="row">
+              <div class="form-group col-12 col-md-6">
+                <label>Especialidad</label>
+                <p-select
+                  placeholder="Especialidad"
+                  optionLabel="sNomEsp"
+                  styleClass="w-100"
+                  [filter]="true"
+                  [options]="especialidades"
+                  [(ngModel)]="especialidad"
+                  (onChange)="activarAtributos('E')"
+                />
+              </div>
+
+              @if (selecEspecialidad) {
+                <div class="form-group col-12 col-md-6">
+                  <label>Sucursales</label>
+                  <p-select
+                    optionLabel="sNombre"
+                    placeholder="Sucursal"
+                    styleClass="w-100"
+                    [filter]="true"
+                    [options]="sucursales"
+                    [(ngModel)]="sucursal"
+                    (onChange)="activarAtributos('S')"
+                  />
+                </div>
+              }
+
+              @if (selecSucursal) {
+                <div class="form-group col-12">
+                  <label>Medico</label>
+                  <p-select
+                    optionLabel="nomDoc"
+                    placeholder="Medico"
+                    styleClass="w-100"
+                    [options]="medicos"
+                    [(ngModel)]="doctor"
+                    (onChange)="activarAtributos('D')"
+                  >
+                    <ng-template #item let-doc>
+                      <div class="doctor-item">
+                        <img class="user_icon" [src]="doc.sNomIma" alt="" />
+                        <div class="inf-User">
+                          <div class="nombre">{{ doc.nomDoc }}</div>
+                        </div>
+                      </div>
+                    </ng-template>
+                  </p-select>
+                </div>
+              }
+
+              @if (selecDoctor && doctor) {
+                <div class="col-12">
+                  <div class="row col-12">
+                    <div class="col-3">
+                      <img class="selectuser user_icon w-100" [src]="imagenUrl" alt="" />
+                    </div>
+                    <div class="col-9 user_selected">
+                      <h3>{{ doctor.nomDoc }}</h3>
+                      <h5>{{ especialidad?.sNomEsp }}</h5>
+                      <p>{{ doctor.infoDoc }}</p>
+                    </div>
+                  </div>
+                  <div class="row col-12 mt-2">
+                    @if (!rotatorioCita) {
+                      <div class="col-6">
+                        <button type="button" class="btn btn-medisalud-primary" (click)="rotatorioCita = true">
+                          Rotatorio
+                        </button>
+                      </div>
+                    }
+                    @if (rotatorioCita) {
+                      <div class="col-6">
+                        <button type="button" class="btn btn-medisalud-primary" (click)="rotatorioCita = false">
+                          Sobrecupo
+                        </button>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="row">
+              <div class="col-12">
+                @if (mapCenter()) {
+                  <google-map width="100%" height="150px" [center]="mapCenter()!" [zoom]="mapZoom()">
+                    <map-marker [position]="mapCenter()!" />
+                  </google-map>
+                } @else {
+                  <div class="map-placeholder">Seleccione una sucursal para ver el mapa</div>
+                }
+              </div>
+
+              <div class="col-12 mt-2">
+                <p-datepicker
+                  styleClass="medi_calendar"
+                  panelStyleClass="medi_calendar--panel"
+                  dateFormat="dd/mm/yy"
+                  [inline]="true"
+                  [(ngModel)]="calendarHorario"
+                  (onSelect)="onSelectFecha($event)"
+                >
+                  <ng-template #date let-date>
+                    @if (checkDateForWork(date)) {
+                      <span class="workday">{{ date.day }}</span>
+                    } @else {
+                      <span>{{ date.day }}</span>
+                    }
+                  </ng-template>
+                </p-datepicker>
+
+                @if (horas.length > 0) {
+                  <div class="row mx-0 justify-content-end indicators-row">
+                    <div class="indicators">
+                      <div class="circle-indicator libre"></div>
+                      <span>Libre</span>
+                      <div class="circle-indicator seleccionada"></div>
+                      <span>Seleccionada</span>
+                      <div class="circle-indicator ocupada"></div>
+                      <span>Ocupada</span>
+                    </div>
+                  </div>
+                }
+
+                @if (horas.length > 0 && rotatorioCita) {
+                  <div class="InputGroup row mx-0 mt-2">
+                    @if (sinHoras) {
+                      <div>Lo sentimos no hay mas horas disponibles para hoy</div>
+                    }
+                    @for (hora of horas; track $index) {
+                      <div class="px-2">
+                        @if (hora.disp) {
+                          <input type="radio" name="size" value="small" [id]="'h' + $index" />
+                        } @else {
+                          <input type="radio" name="size" value="small" class="full" disabled [id]="'h' + $index" />
+                        }
+                        <label
+                          class="hour_label"
+                          [for]="'h' + $index"
+                          (click)="pushHorarios(hora.Hora)"
+                          >{{ hora.Hora }}</label
+                        >
+                      </div>
+                    }
+                  </div>
+                }
+
+                @if (horas.length > 0 && !rotatorioCita) {
+                  <div class="InputGroup row mx-0 mt-2">
+                    @if (sinHoras) {
+                      <div>Lo sentimos no hay mas horas disponibles para hoy</div>
+                    }
+                    @for (hora of horas; track $index) {
+                      <div class="px-2">
+                        @if (hora.disp) {
+                          <input
+                            type="radio"
+                            name="size"
+                            value="small"
+                            [id]="'hs' + $index"
+                            [checked]="horaSelect === hora.Hora"
+                          />
+                        } @else {
+                          <input type="radio" name="size" value="small" class="full" disabled [id]="'hs' + $index" />
+                        }
+                        <label
+                          class="hour_label"
+                          [class.selected]="horaSelect === hora.Hora && hora.disp"
+                          [for]="'hs' + $index"
+                          (click)="seleccionarHora(hora)"
+                          >{{ hora.Hora }}</label
+                        >
+                      </div>
+                    }
+                  </div>
+                  <div class="mt-2">
+                    <p-datepicker
+                      placeholder="Hora Cita"
+                      [timeOnly]="true"
+                      [(ngModel)]="horaSelectDate"
+                      (ngModelChange)="onHoraSobrecupoChange($event)"
+                    />
+                  </div>
+                }
+
+                <div class="row mx-0 justify-content-end mt-3">
+                  @if (rotatorioCita) {
+                    <button type="button" class="btn btn-medisalud-primary" (click)="agregarCitaRotatoria()">
+                      Agregar horario Rotatorio
+                    </button>
+                  } @else {
+                    <button type="button" class="btn btn-medisalud-primary" (click)="agregarCita()">
+                      Agregar Sobrecupo
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="mt-3 px-3">
+  <a routerLink="/DashBoard">Volver al dashboard</a>
+</div>

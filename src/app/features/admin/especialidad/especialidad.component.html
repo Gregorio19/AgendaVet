@@ -1,0 +1,94 @@
+@if (cargaCompleta) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container mt-3">
+  <p-toast position="top-right" key="tc" />
+
+  <div class="row">
+    <div class="form-group col-12 col-md-6 row mx-0">
+      <label for="especialidades" class="col-sm-4 col-form-label">Especialidad</label>
+      <div class="col-sm-8">
+        <input
+          id="especialidades"
+          type="text"
+          class="form-control"
+          maxlength="30"
+          placeholder="Ingrese nombre de especialidad"
+          [(ngModel)]="nombre"
+        />
+      </div>
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <div class="btn btn-medisalud-primary" (click)="agregarEspecialidad()">Cargar</div>
+      @if (editar) {
+        <div class="btn btn-medisalud-primary ml-3" (click)="actualizarEspecialidad()">Actualizar</div>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="row d-flex justify-content-center w-75">
+  <div class="w-75">
+    <p-table
+      #dt
+      sortMode="multiple"
+      dataKey="iIdEsp"
+      styleClass="ui-table-customers"
+      [columns]="cols"
+      [value]="especialidades"
+      [paginator]="true"
+      [rows]="10"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{first} a {last} de {totalRecords} datos"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [filterDelay]="0"
+      [globalFilterFields]="['sNomEsp']"
+    >
+      <ng-template #caption>
+        Especialidades
+        <div class="ui-table-globalfilter-container">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Busqueda"
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template #header let-columns>
+        <tr>
+          @for (col of columns; track col.nombre) {
+            <th [pSortableColumn]="col.nombre">
+              {{ col.header }}
+              <p-sortIcon [field]="col.nombre" />
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-rowData let-columns="columns">
+        <tr [pSelectableRow]="rowData">
+          @for (col of columns; track col.nombre) {
+            <td (click)="especialidadSeleccionada(rowData)">
+              <div>
+                <span class="cortar-texto">{{ rowData[col.nombre] }}</span>
+              </div>
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="8" style="text-align: left">No se encontraron Especialidades Agregadas.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

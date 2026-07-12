@@ -1,0 +1,222 @@
+<p-toast position="center" key="tc" />
+
+@if (cargaCompleta()) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container-agenda">
+  <div id="ficha" class="row container">
+    <div class="col-12 text-center">
+      <img src="assets/images/logoCorreo.png" class="img-tama" alt="Logo" />
+    </div>
+
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Datos del paciente</span><span class="text-danger"></span></h3>
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Rut *</span>
+      <input type="text" class="form-control" maxlength="12" readonly placeholder="Ingrese su RUT" [(ngModel)]="rut" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Nombre *</span>
+      <input type="text" class="form-control text-capitalize" readonly placeholder="Ingrese su nombre" [(ngModel)]="nombre" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <div class="row mx-0">
+        <span class="col-12 col-sm-4 px-0">Fecha Nacimiento</span>
+        <input type="text" class="form-control col-12 col-sm-8" readonly placeholder="Dia/Mes/Año" [(ngModel)]="fechaN" />
+      </div>
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <div class="row mx-0">
+        <span class="col-12 col-sm-4 px-0">Sexo</span>
+        <input type="text" class="form-control col-12 col-sm-8" readonly placeholder="Sexo" [(ngModel)]="sexo" />
+      </div>
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Dirección</span>
+      <input type="text" class="form-control" readonly [(ngModel)]="direccion" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Número de Teléfono</span>
+      <input type="text" class="form-control" maxlength="12" readonly placeholder="ingrese su telefono +56912345678" [(ngModel)]="numTel" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Correo</span>
+      <input type="text" class="form-control" readonly placeholder="Ingrese su correo" [(ngModel)]="correo" />
+    </div>
+
+    @if (prevision) {
+      <div class="form-group col-12 col-sm-6">
+        <span>Previsión</span>
+        <input type="text" class="form-control" readonly placeholder="Prevision" [(ngModel)]="prevision.sNombre" />
+      </div>
+    }
+
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Motivo de consulta *</span></h3>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Ingrese razon por la cual ha venido el paciente"
+        [(ngModel)]="motivoConsulta"
+      />
+    </div>
+
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Examen Fisico General *</span></h3>
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Frecuencia Cardiaca (FC)</span>
+      <input type="number" class="form-control" placeholder="Ingrese frecuencia Cardiaca obtenida en el Examen" [(ngModel)]="frecuenciaCar" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Frecuencia Respiratoria (FR)</span>
+      <input type="number" class="form-control" placeholder="Ingrese frecuencia Respiratoria obtenida en el Examen" [(ngModel)]="frecuenciaRes" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Tension Arterial (TA)</span>
+      <input type="text" class="form-control" placeholder="Ingrese Tension Arterial obtenida en el Examen" [(ngModel)]="tensionArterial" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Temperatura (T)</span>
+      <input type="number" class="form-control" placeholder="Ingrese Temperatura obtenida en el Examen" [(ngModel)]="temperatura" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Peso</span>
+      <input type="number" class="form-control" placeholder="Ingrese el peso del paciente" [(ngModel)]="peso" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>Altura</span>
+      <input type="number" class="form-control" placeholder="Ingrese la altura del paciente" [(ngModel)]="altura" />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span>IMC</span>
+      <input type="number" class="form-control" placeholder="Ingrese el IMC del paciente" [(ngModel)]="imc" />
+    </div>
+
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Enfermedad Actual</span></h3>
+      <input type="text" class="form-control" placeholder="Ingrese la enfermedad del paciente" [(ngModel)]="enfermedadAct" />
+    </div>
+  </div>
+
+  <div id="ficha2" class="row container">
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Antecedentes</span></h3>
+      <input type="text" class="form-control" placeholder="Ingrese los antecedentes del paciente" [(ngModel)]="antecedentes" />
+    </div>
+
+    <div class="form-group col-12 col-sm-12 text-center row justify-content-center align-items-center">
+      <h3 class="col-12"><span>Revision Sistematica </span></h3>
+      @if (!imprimiendo && !modoVista) {
+        <p-autocomplete
+          class="ml-2 w-100"
+          styleClass="w-100"
+          [(ngModel)]="revisionSelect"
+          [suggestions]="resultadoFilter"
+          (completeMethod)="devolverListaRevision($event)"
+          (keydown)="agregarRevision($event)"
+        />
+        <i class="mashora pi pi-plus" (click)="agregarRevision()"></i>
+      }
+    </div>
+
+    @for (revision of revisionesAgregadas; track $index) {
+      <div class="form-group col-12 col-sm-6">
+        @if ($index <= 5) {
+          <br />
+        }
+        <span>{{ revision.Nombre }}</span>
+        <input
+          type="text"
+          class="form-control"
+          [placeholder]="'Ingrese resultdo de ' + revision.Nombre + ' de revision'"
+          [(ngModel)]="revision.Valor"
+        />
+      </div>
+    }
+
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Diagnostico</span></h3>
+      <input type="text" class="form-control" placeholder="Ingrese Diacnostico del paciente" [(ngModel)]="diagnostico" />
+    </div>
+
+    <div class="form-group col-12 col-sm-12 text-center">
+      <h3><span>Metodos Complementarios</span></h3>
+      <input type="text" class="form-control" placeholder="Ingrese metodos complementarios para el paciente" [(ngModel)]="metodoComple" />
+    </div>
+
+    <div class="form-group col-12 col-sm-12 text-center row justify-content-center align-items-center">
+      <h3 class="col-12"><span>Tratamiento</span></h3>
+      @if (!imprimiendo && !modoVista) {
+        <p-autocomplete
+          class="ml-2 w-100"
+          styleClass="w-100"
+          placeholder="Farmaco"
+          [(ngModel)]="medicamentoSelect"
+          [suggestions]="resultadoMedFilter"
+          (completeMethod)="devolverListaMedicamento($event)"
+          (keydown)="agregarTratamiento($event)"
+        />
+        <i class="mashora pi pi-plus" (click)="agregarTratamiento()"></i>
+      }
+    </div>
+
+    @for (trata of tratamiento; track $index) {
+      <div class="form-group col-12 text-center row">
+        @if ($index === 0) {
+          <div class="mb-5 col-12"></div>
+        }
+        @if ($index > 0) {
+          <div class="mb-2 col-12"></div>
+        }
+        <div class="form-group col-12 col-sm-4 text-center">
+          <h3><span>Farmaco</span></h3>
+          <input type="text" class="form-control" placeholder="Ingrese nombre del farmaco para el paciente" [(ngModel)]="trata.Farmaco" />
+        </div>
+        <div class="form-group col-12 col-sm-4 text-center">
+          <h3><span>Gramaje</span></h3>
+          <input type="text" class="form-control" placeholder="Ingrese gramaje del farmaco" [(ngModel)]="trata.Gramaje" />
+        </div>
+        <div class="form-group col-12 col-sm-4 text-center">
+          <h3><span>Posologia</span></h3>
+          <input type="text" class="form-control" placeholder="Indique forma de uso del farmaco" [(ngModel)]="trata.Posologia" />
+        </div>
+      </div>
+    }
+
+    @if (!imprimiendo) {
+      <div class="row mt-5 col-12 justify-content-sm-around">
+        <div class="col-6">
+          <button type="button" class="btn btn-medisalud-primary ml-auto" (click)="printDiv()"> Imprimir </button>
+        </div>
+        @if (!modoVista) {
+          <div class="col-6">
+            <button type="button" class="btn btn-medisalud-primary ml-auto" (click)="agregarFicha()"> Guardar Ficha </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<div class="mt-3 px-3 pb-4">
+  <a routerLink="/DashBoard">Volver al dashboard</a>
+</div>

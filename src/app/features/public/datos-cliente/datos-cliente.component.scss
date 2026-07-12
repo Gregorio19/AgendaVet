@@ -1,0 +1,11 @@
+// Estilos propios de la página (el layout container-agenda, grid y
+// form-control vienen de assets/scss/agenda-public.scss).
+:host {
+  display: block;
+  height: 100%;
+}
+
+h2 {
+  color: #2d3e50;
+  margin: 0 0 0.5rem;
+}

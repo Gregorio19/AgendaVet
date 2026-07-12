@@ -1,0 +1,191 @@
+@if (cargaCompleta) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container mt-3">
+  <p-toast position="center" key="tc" />
+
+  <div class="row">
+    <div class="form-group col-12 col-md-6">
+      <label>Nombre Doctor</label>
+      <span class="text-danger"> {{ nombreValidoText }}</span>
+      <input
+        type="text"
+        class="form-control"
+        maxlength="50"
+        placeholder="Ingrese nombre del Doctor"
+        [(ngModel)]="nombre"
+        (blur)="comprobarNombre()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label>RUT</label>
+      <span class="text-danger"> {{ rutValidoText }}</span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Ingrese RUT del doctor"
+        [(ngModel)]="rut"
+        (blur)="comprobarRut()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label>Telefono</label>
+      <span class="text-danger"> {{ telefonoValidoText }}</span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Ingrese Telefono +56912345678"
+        [(ngModel)]="tel"
+        (blur)="comprobarTelefono()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label>Mail</label>
+      <span class="text-danger"> {{ emailValidoText }}</span>
+      <input
+        type="text"
+        class="form-control"
+        maxlength="50"
+        placeholder="Ingrese Correo del Doctor"
+        [(ngModel)]="mail"
+        (blur)="comprobarEmail()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label>Contraseña</label>
+      <span class="text-danger"> {{ passValidoText }}</span>
+      <input
+        type="text"
+        class="form-control"
+        maxlength="20"
+        placeholder="Ingrese Contraseña del Doctor"
+        [(ngModel)]="pass"
+        (blur)="comprobarPass()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-sm-6">
+      <span class="col-12 col-sm-4 px-0">Habilitar Doctor</span>
+      <div class="row mx-0 mt-3">
+        <label class="form-check checkbox col-12 col-sm-4">
+          Habilitado
+          <input
+            type="radio"
+            name="habDoctor"
+            class="form-check-input"
+            value="Habilitado"
+            [(ngModel)]="hab"
+          />
+        </label>
+        <label class="form-check checkbox col-12 col-sm-4">
+          Deshabilitado
+          <input
+            type="radio"
+            name="habDoctor"
+            class="form-check-input"
+            value="Deshabilitado"
+            [(ngModel)]="hab"
+          />
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group col-12">
+      <label>Foto de Doctor</label>
+      <p-fileUpload
+        #fileUpload
+        mode="advanced"
+        name="myfile[]"
+        [customUpload]="true"
+        accept="image/*"
+        chooseLabel="Elegir"
+        uploadLabel="Guardar Foto"
+        cancelLabel="Cancelar"
+        (uploadHandler)="uploadFile($event, fileUpload)"
+      />
+    </div>
+
+    <div class="form-group col-12">
+      <label>Info Dctor</label>
+      <textarea
+        class="form-control"
+        maxlength="2000"
+        placeholder="Ingrese descripción profesional del doctor."
+        [(ngModel)]="infoDoc"
+      ></textarea>
+    </div>
+
+    <img id="img" [src]="imagenUrl" hidden alt="" />
+
+    <div class="form-group col-12 col-md-6">
+      <div class="btn btn-medisalud-primary" (click)="agregarDoctor()">Cargar</div>
+      @if (editar) {
+        <div class="btn btn-medisalud-primary ml-3" (click)="actualizarDoctor()">Actualizar</div>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-11 col-md-11">
+    <p-table
+      #dt
+      styleClass="ui-table-customers"
+      [value]="doctores"
+      dataKey="iIdDoc"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{first} a {last} de {totalRecords} datos"
+      [globalFilterFields]="['sNombre', 'sMail', 'sNumTel', 'sRutDoc']"
+    >
+      <ng-template #caption>
+        Doctores
+        <div class="ui-table-globalfilter-container">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Busqueda"
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template #header>
+        <tr>
+          @for (col of cols; track col.nombre) {
+            <th [pSortableColumn]="col.nombre">
+              {{ col.header }}
+              <p-sortIcon [field]="col.nombre" />
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-row>
+        <tr (click)="doctorSeleccionado(row)">
+          @for (col of cols; track col.nombre) {
+            <td>
+              <span class="cortar-texto">{{ row[col.nombre] }}</span>
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4" style="text-align: left">No hay doctores registrados</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

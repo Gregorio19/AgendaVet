@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+h2,
+h3 {
+  color: #2d3e50;
+}
+
+.back-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+$green: #2d3e50;
+$green-light: #ecf3fd;
+$white: #ffffff;
+$gray-dark: #2a3837;
+$gray-light: #667f7f;
+$bg-icon: #c8cecd;
+
+.agenda {
+  min-height: calc(100vh - 76px);
+
+  > .row {
+    min-height: calc(100vh - 76px);
+
+    .box-data {
+      background-color: $green-light;
+      border-right: 11px solid $green;
+      overflow-y: auto;
+
+      .resumen {
+        padding: 15px;
+
+        .title-resumen {
+          h4 {
+            color: $gray-light;
+            margin-bottom: 0;
+          }
+
+          p {
+            font-size: 12px;
+            color: $gray-light;
+          }
+        }
+
+        .datos-paciente {
+          label {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            color: $gray-light;
+          }
+
+          span {
+            font-size: 16px;
+            color: $gray-dark;
+          }
+
+          .div-outline {
+            background: $white;
+            box-shadow: 1px 1px 1px 0 $gray-dark;
+            border-radius: 3px;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            position: relative;
+
+            .pi-times {
+              position: absolute;
+              right: 10px;
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+
+    .box-selected {
+      padding: 15px;
+
+      .user_icon {
+        width: 48px;
+        border-radius: 50%;
+        background-color: $bg-icon;
+      }
+
+      .doctor-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .selectuser.user_icon {
+        width: 100%;
+        height: auto;
+      }
+
+      .user_selected {
+        h3 {
+          font-size: 18px;
+          color: $gray-dark;
+          margin: 0;
+        }
+
+        h5 {
+          font-size: 11px;
+          letter-spacing: 0.2em;
+          color: $gray-light;
+        }
+      }
+    }
+  }
+}
+
+.map-placeholder {
+  height: 150px;
+  background: #dfe5ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $gray-light;
+  font-size: 13px;
+}
+
+.indicators-row {
+  display: block;
+}
+
+.fecharotadiv {
+  width: 100%;
+}

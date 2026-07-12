@@ -1,0 +1,243 @@
+<app-timeout />
+
+@if (cargaCompleta()) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container-fluid agenda">
+  <div class="row">
+    <!-- Panel izquierdo: resumen -->
+    <div class="col-12 col-md-3 box-data">
+      @if (cliente) {
+        <div class="resumen">
+          <div class="title-resumen">
+            <h4>RESUMEN</h4>
+            <p>Datos del Cliente y datos seleccionados</p>
+          </div>
+          <div class="datos-paciente">
+            <div class="form-group form-text">
+              <label> CLIENTE </label>
+              <span> {{ cliente['nom'] }} </span>
+            </div>
+            <div class="form-group form-text">
+              <label> Mascota </label>
+              <span> {{ cliente['NombreMasc'] }} </span>
+            </div>
+            <div class="form-group form-text">
+              <label> RUT </label>
+              <span> {{ rutFormateado }} </span>
+            </div>
+            <div class="form-group form-text">
+              <label> Correo </label>
+              <span> {{ cliente['mail'] }} </span>
+            </div>
+            <div class="form-group div-outline mt-2">
+              @if (especialidad) {
+                <span>{{ especialidad.sNomEsp }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="form-group div-outline">
+              @if (sucursal) {
+                <span>{{ sucursal.sNombre }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="form-group div-outline">
+              @if (doctor) {
+                <span>{{ doctor.nomDoc }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="form-group div-outline">
+              @if (fechaSelect) {
+                <span>{{ fechaSelect }}</span>
+              }
+              <i class="pi pi-times"></i>
+            </div>
+            <div class="form-group row mx-0">
+              <label class="col-sm-3 col-form-label">HORA:</label>
+              <div class="div-outline col-sm-9">
+                @if (horaSelect) {
+                  <span>{{ horaSelect }}</span>
+                }
+                <i class="pi pi-times"></i>
+              </div>
+            </div>
+            @if (mostrarDetalle) {
+              <div class="form-group">
+                <textarea
+                  id="nota"
+                  rows="5"
+                  class="form-control"
+                  placeholder="Escriba algun detalle opcional a saber de su mascota para esta cita"
+                  [(ngModel)]="descripcion"
+                ></textarea>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Panel derecho: selección -->
+    <div class="col-12 col-md-9 box-selected">
+      <div class="row mx-0">
+        <div class="col-12 col-md-6">
+          <div class="row">
+            <div class="form-group col-12 col-md-6">
+              <label>Especialidad</label>
+              <p-select
+                placeholder="Especialidad"
+                optionLabel="sNomEsp"
+                styleClass="w-100"
+                [filter]="true"
+                [options]="especialidades"
+                [(ngModel)]="especialidad"
+                (onChange)="activarAtributos('E')"
+              />
+            </div>
+
+            @if (selecEspecialidad) {
+              <div class="form-group col-12 col-md-6">
+                <label>Sucursales</label>
+                <p-select
+                  optionLabel="sNombre"
+                  placeholder="Sucursal"
+                  styleClass="w-100"
+                  [filter]="true"
+                  [options]="sucursales"
+                  [(ngModel)]="sucursal"
+                  (onChange)="activarAtributos('S')"
+                />
+              </div>
+            }
+
+            @if (selecSucursal) {
+              <div class="form-group col-12">
+                <label>Medico</label>
+                <p-select
+                  optionLabel="nomDoc"
+                  placeholder="Medico"
+                  styleClass="w-100"
+                  [options]="medicos"
+                  [(ngModel)]="doctor"
+                  (onChange)="activarAtributos('D')"
+                >
+                  <ng-template #item let-doc>
+                    <div class="doctor-item">
+                      <img class="user_icon" [src]="doc.sNomIma" alt="" />
+                      <div class="inf-User">
+                        <div class="nombre">{{ doc.nomDoc }}</div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </p-select>
+              </div>
+            }
+
+            @if (selecDoctor && doctor) {
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-3">
+                    <div>
+                      <img class="selectuser user_icon w-100" [src]="imagenUrl" alt="" />
+                    </div>
+                  </div>
+                  <div class="col-9 user_selected">
+                    <h3>{{ doctor.nomDoc }}</h3>
+                    <h5>{{ especialidad?.sNomEsp }}</h5>
+                    <p>{{ doctor.infoDoc }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="row">
+            <div class="col-12">
+              @if (mapCenter()) {
+                <google-map
+                  width="100%"
+                  height="150px"
+                  [center]="mapCenter()!"
+                  [zoom]="mapZoom()"
+                >
+                  <map-marker [position]="mapCenter()!" />
+                </google-map>
+              } @else {
+                <div class="map-placeholder">Seleccione una sucursal para ver el mapa</div>
+              }
+            </div>
+
+            <div class="col-12 mt-2">
+              <p-datepicker
+                styleClass="medi_calendar"
+                panelStyleClass="medi_calendar--panel"
+                dateFormat="dd/mm/yy"
+                [inline]="true"
+                [(ngModel)]="calendarHorario"
+                (onSelect)="onSelectFecha($event)"
+              >
+                <ng-template #date let-date>
+                  @if (checkDateForWork(date)) {
+                    <span class="workday">{{ date.day }}</span>
+                  } @else {
+                    <span>{{ date.day }}</span>
+                  }
+                </ng-template>
+              </p-datepicker>
+
+              @if (horas.length > 0) {
+                <div class="row mx-0 justify-content-end" style="display: block">
+                  <div class="indicators">
+                    <div class="circle-indicator libre"></div>
+                    <span>Libre</span>
+                    <div class="circle-indicator seleccionada"></div>
+                    <span>Seleccionada</span>
+                    <div class="circle-indicator ocupada"></div>
+                    <span>Ocupada</span>
+                  </div>
+                </div>
+              }
+
+              <div class="InputGroup row mx-0 mt-2">
+                @if (horas.length === 0 && sinHoras) {
+                  <div>Lo sentimos no hay mas horas disponibles para hoy</div>
+                }
+                @for (hora of horas; track $index) {
+                  <div class="px-2">
+                    @if (hora.disp) {
+                      <input type="radio" name="size" value="small" [id]="'h' + $index" [checked]="horaSelect === hora.Hora" />
+                    } @else {
+                      <input type="radio" name="size" value="small" class="full" disabled [id]="'h' + $index" />
+                    }
+                    <label
+                      class="hour_label"
+                      [class.selected]="horaSelect === hora.Hora && hora.disp"
+                      [for]="'h' + $index"
+                      (click)="seleccionarHora(hora)"
+                      >{{ hora.Hora }}</label
+                    >
+                  </div>
+                }
+              </div>
+
+              <div class="row mx-0">
+                <div class="col-12 px-0">
+                  <button type="button" class="btn-siguiente ml-auto" (click)="agregarCita()">
+                    <i class="pi pi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,157 @@
+@if (cargaCompleta) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container mt-3">
+  <div class="row">
+    <p-toast position="top-right" key="tc" />
+
+    <div class="form-group col-12 col-md-6">
+      <label for="doctores">Doctores</label>
+      <p-select
+        inputId="doctores"
+        styleClass="w-100"
+        [filter]="true"
+        [options]="doctores"
+        optionLabel="sNombre"
+        [(ngModel)]="doctor"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label for="sucursales">Sucursusales</label>
+      <p-select
+        inputId="sucursales"
+        styleClass="w-100"
+        [filter]="true"
+        [options]="sucursales"
+        optionLabel="sNombre"
+        [(ngModel)]="sucursal"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label for="fechaI">Fecha Inicio Busqueda</label>
+      <p-datepicker
+        inputId="fechaI"
+        styleClass="medi_calendar"
+        panelStyleClass="medi_calendar--panel"
+        dateFormat="dd/mm/yy"
+        [showIcon]="true"
+        [(ngModel)]="fechaI"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label for="fechaF">Fecha Fin de busqueda</label>
+      <p-datepicker
+        inputId="fechaF"
+        styleClass="medi_calendar"
+        panelStyleClass="medi_calendar--panel"
+        dateFormat="dd/mm/yy"
+        [showIcon]="true"
+        [(ngModel)]="fechaF"
+      />
+    </div>
+
+    <div class="form-group col-12">
+      <button type="button" class="btn btn-medisalud-primary" (click)="getAllCitas()">
+        Traer citas
+      </button>
+    </div>
+  </div>
+</div>
+
+@if (citas !== null) {
+  <div>
+    <p-table
+      #dt
+      sortMode="multiple"
+      dataKey="idcitas"
+      styleClass="ui-table-customers"
+      [columns]="cols"
+      [value]="citas"
+      [paginator]="true"
+      [rows]="10"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{first} a {last} de {totalRecords} datos"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [filterDelay]="0"
+      [globalFilterFields]="globalFilterFields"
+    >
+      <ng-template #caption>
+        Citas
+        <div class="ui-table-globalfilter-container">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Busqueda"
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template #header let-columns>
+        <tr class="padrenombres">
+          @for (col of columns; track col.nombre) {
+            <th [pSortableColumn]="col.nombre">
+              {{ col.header }}
+              <p-sortIcon [field]="col.nombre" />
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-rowData let-columns="columns">
+        <tr [pSelectableRow]="rowData">
+          @for (col of columns; track col.nombre; let i = $index) {
+            <td [title]="textoTooltip(rowData, i)">
+              @if (col.nombre === 'estCit') {
+                <p-select
+                  styleClass="ui-column-filter w-100"
+                  [filter]="true"
+                  [options]="estadosCita"
+                  optionLabel="nombre"
+                  [(ngModel)]="rowData.agendas"
+                  (ngModelChange)="cambioTipoAgenda()"
+                />
+              } @else if (col.nombre === 'numBon') {
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="N° Bono"
+                  [(ngModel)]="rowData.numBon"
+                  [disabled]="rowData.estCit !== 'En Espera'"
+                  (blur)="actNBono(rowData.numBon, rowData.idcitas, rowData)"
+                />
+              } @else {
+                <div>
+                  <span>{{ rowData[col.nombre] }}</span>
+                  @if (col.header === 'Cliente' && rowData.estCam === 'S') {
+                    <i
+                      class="pi pi-user-edit verde"
+                      routerLink="/EditCliente"
+                      (click)="actNCita(rowData.idcitas, rowData.idcli)"
+                    ></i>
+                  }
+                  @if (col.header === 'Hora' && rowData.numBon) {
+                    <i class="pi pi-list verde ml-2" (click)="irFicha(rowData.numBon, rowData)"></i>
+                  }
+                </div>
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="8" style="text-align: left">Citas no encontradas para esa fecha.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+}

@@ -1,0 +1,67 @@
+@if (cargaCompleta) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+@if (horas) {
+  <div>
+    <p-table
+      #dt
+      sortMode="multiple"
+      dataKey="id"
+      styleClass="ui-table-customers"
+      [columns]="cols"
+      [value]="horas"
+      [paginator]="true"
+      [rows]="10"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{first} a {last} de {totalRecords} datos"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [filterDelay]="0"
+      [globalFilterFields]="globalFilterFields"
+    >
+      <ng-template #caption>
+        Horarios
+        <div class="ui-table-globalfilter-container">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Busqueda"
+            (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+          />
+        </div>
+      </ng-template>
+
+      <ng-template #header let-columns>
+        <tr class="padrenombres">
+          @for (col of columns; track col.nombre) {
+            <th [pSortableColumn]="col.nombre">
+              {{ col.header }}
+              <p-sortIcon [field]="col.nombre" />
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-rowData let-columns="columns">
+        <tr [pSelectableRow]="rowData">
+          @for (col of columns; track col.nombre) {
+            <td>
+              <div>
+                <span>{{ rowData[col.nombre] }}</span>
+              </div>
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="8" style="text-align: left">Citas no encontradas para esa fecha.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+}

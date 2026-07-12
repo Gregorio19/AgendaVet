@@ -1,0 +1,216 @@
+@if (cargaCompleta) {
+  <div class="back-screen">
+    <p-progressSpinner strokeWidth="4" />
+  </div>
+}
+
+<div class="container mt-3">
+  <div class="row">
+    <p-toast position="top-right" key="tc" />
+
+    <div class="form-group col-12">
+      <div class="col-6 btn btn-info" (click)="agregarEditar(true)">Agrear Horario</div>
+      <div class="col-6 btn btn-info" (click)="agregarEditar(false)">Editar Horario</div>
+    </div>
+
+    <div class="form-group col-12 col-md-12">
+      <h3 [class.hidden]="!agregarH">Agregar Horarios</h3>
+      <h3 [class.hidden]="agregarH">Editar Horarios</h3>
+    </div>
+
+    <div class="form-group col-12 col-md-6">
+      <label>Doctores</label>
+      <p-select
+        [options]="doctores"
+        optionLabel="sNombre"
+        styleClass="w-100"
+        [filter]="true"
+        [(ngModel)]="doctor"
+        (ngModelChange)="onDoctorChange()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6" [class.hidden]="!pressDoctor">
+      <label>Especialidad</label>
+      <p-select
+        [options]="especialidades"
+        optionLabel="sNomEsp"
+        styleClass="w-100"
+        [filter]="true"
+        [(ngModel)]="especialidad"
+        (ngModelChange)="onEspecialidadChange()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6" [class.hidden]="!pressEspecialidad">
+      <label>Sucursusales</label>
+      <p-select
+        [options]="sucursales"
+        optionLabel="sNombre"
+        styleClass="w-100"
+        [filter]="true"
+        [(ngModel)]="sucursal"
+        (ngModelChange)="onSucursalChange()"
+      />
+    </div>
+
+    <div class="form-group col-12 col-md-6" [class.hidden]="!pressSucursal">
+      <label>Minutos de consulta</label>
+      <p-select
+        [options]="minutosConsulta"
+        optionLabel="min"
+        styleClass="w-100"
+        [(ngModel)]="horario"
+        (ngModelChange)="onTiempoChange()"
+      />
+    </div>
+
+    @if (pressTiempo) {
+      <div class="form-group col-12">
+        <div class="card" style="width: 100%">
+          <div class="card-body">
+            <h3 class="card-title" [class.hidden]="agregarH">Editar Horario de los doctores</h3>
+            <p class="card-text" [class.hidden]="agregarH">seleccione el dia que necesite modificar</p>
+            <h3 class="card-title" [class.hidden]="!agregarH">Agregar Horario de los doctores</h3>
+            <p class="card-text" [class.hidden]="!agregarH">Seleccione los dias que compartan horarios en comun</p>
+
+            <div class="row">
+              <div class="col-6">
+                <p-datepicker
+                  styleClass="medi_calendar"
+                  panelStyleClass="medi_calendar--panel"
+                  dateFormat="dd/mm/yy"
+                  [inline]="true"
+                  [(ngModel)]="calendarHorario"
+                  (onSelect)="onSelect($event)"
+                >
+                  <ng-template #date let-date>
+                    @if (checkDateForWork(date)) {
+                      <span
+                        class="workday"
+                        [title]="tooltipShow"
+                        (mouseenter)="mostrarOnHover(date)"
+                      >{{ date.day }}</span>
+                    } @else {
+                      <span class="inherit">{{ date.day }}</span>
+                    }
+                  </ng-template>
+                </p-datepicker>
+              </div>
+
+              <div class="col-6">
+                <div>Dias seleccionados</div>
+                <div class="d-flex flex-wrap" [class.hidden]="!agregarH">
+                  @for (item of diasElegidos; track item.dia) {
+                    <div class="mt-3 mr-2 text-center" style="width: 6rem">
+                      <div class="card">
+                        <div><span>{{ item.dia }}</span></div>
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                <div class="d-flex flex-wrap" [class.hidden]="agregarH">
+                  <div class="mt-3 mr-2 text-center" style="width: 6rem">
+                    <div class="card">
+                      <div><span>{{ diaEditar }}</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>Jornadas</div>
+                <div>
+                  <div class="jornada">
+                    <span>
+                      Jornada 1
+                      <p-select
+                        [options]="horas"
+                        optionLabel="Hora"
+                        placeholder="00"
+                        [(ngModel)]="jornada1HI"
+                      />
+                      <p-select
+                        [options]="minutosInicio"
+                        optionLabel="Minuto"
+                        placeholder="00"
+                        [(ngModel)]="jornada1MI"
+                      />
+                    </span>
+                    <span>a</span>
+                    <span>
+                      <p-select
+                        [options]="horas"
+                        optionLabel="Hora"
+                        placeholder="00"
+                        [(ngModel)]="jornada1HF"
+                      />
+                      <p-select
+                        [options]="minutosInicio"
+                        optionLabel="Minuto"
+                        placeholder="00"
+                        [(ngModel)]="jornada1MF"
+                      />
+                    </span>
+                  </div>
+
+                  <div class="jornada">
+                    <span>
+                      Jornada 2
+                      <p-select
+                        [options]="horas"
+                        optionLabel="Hora"
+                        placeholder="00"
+                        [(ngModel)]="jornada2HI"
+                      />
+                      <p-select
+                        [options]="minutosInicio"
+                        optionLabel="Minuto"
+                        placeholder="00"
+                        [(ngModel)]="jornada2MI"
+                      />
+                    </span>
+                    <span>a</span>
+                    <span>
+                      <p-select
+                        [options]="horas"
+                        optionLabel="Hora"
+                        placeholder="00"
+                        [(ngModel)]="jornada2HF"
+                      />
+                      <p-select
+                        [options]="minutosInicio"
+                        optionLabel="Minuto"
+                        placeholder="00"
+                        [(ngModel)]="jornada2MF"
+                      />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br />
+            <a
+              class="btn btn-medisalud-primary"
+              [class.hidden]="!agregarH"
+              (click)="agregarHorariosNuevos()"
+            >Añadir Horario</a>
+            <a
+              class="btn btn-medisalud-primary"
+              [class.hidden]="agregarH"
+              (click)="editarHorario()"
+            >Editar Horario</a>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div
+      class="btn btn-medisalud-primary"
+      [class.hidden]="!pressTiempo || !agregarH"
+      (click)="agregarHorarioCompleto()"
+    >
+      Insertar Horario
+    </div>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+// Estilos portados del resumen-cita.component.scss legacy.
+$green-light: #ecf3fd;
+$white: #ffffff;
+$gray-dark: #2a3837;
+$gray-light: #667f7f;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.container-agenda {
+  display: flex;
+  align-items: center;
+  background-color: $green-light;
+  min-height: calc(100vh - 76px);
+  width: 100%;
+  overflow-y: auto;
+
+  .container#ficha {
+    background-color: $white;
+    padding: 20px 30px;
+    border: 1px solid $gray-dark;
+    max-width: 720px;
+    margin: 20px auto;
+  }
+
+  .datos-paciente {
+    padding: 20px 30px;
+    width: 100%;
+
+    .form-text {
+      margin-bottom: 0.3rem;
+    }
+
+    .estimado {
+      span {
+        font-weight: 700;
+        font-family: 'AcuminVariableConcept', Roboto, sans-serif;
+        line-height: 15px;
+        color: $gray-dark;
+      }
+
+      p {
+        font-size: 10px;
+        margin: 4px 0 0;
+        color: $gray-dark;
+      }
+    }
+
+    label {
+      font-family: Roboto, sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 14px;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.2em;
+      color: $gray-light;
+      margin-bottom: 0;
+    }
+
+    span {
+      font-family: Roboto, sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 19px;
+      display: flex;
+      align-items: center;
+      color: $gray-dark;
+    }
+
+    .my-3 span {
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .px-4 {
+      span {
+        font-size: 14px;
+      }
+
+      label {
+        letter-spacing: normal;
+        font-size: 14px;
+        color: $gray-dark;
+        margin-top: 4px;
+      }
+    }
+  }
+
+  .datos-contacto {
+    width: 100%;
+    padding: 0 30px 10px;
+
+    span {
+      display: block;
+      text-align: right;
+      font-family: Roboto, sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 14px;
+      color: $gray-light;
+    }
+  }
+
+  .btn-siguiente {
+    margin-top: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.img-tama {
+  width: 20%;
+  min-width: 80px;
+  max-width: 160px;
+}

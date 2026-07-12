@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.col-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 0 15px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.container.mt-3 {
+  margin-top: 1rem;
+}
+
+.col-6.btn.btn-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(50% - 0.5rem);
+  margin: 0.25rem;
+  padding: 0.5rem 1rem;
+  background-color: #17a2b8;
+  border: 1px solid #17a2b8;
+  color: #fff;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-medisalud-primary {
+  color: #fff;
+  background-color: #2d3e50;
+  border-color: #2d3e50;
+  margin-top: 1rem;
+}
+
+.card {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.25rem;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-title,
+.card-text {
+  margin-bottom: 0.5rem;
+}
+
+.jornada {
+  margin-bottom: 0.75rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-right: 0.5rem;
+  }
+}
+
+.d-flex.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mt-3.mr-2.text-center {
+  margin-top: 1rem;
+  margin-right: 0.5rem;
+  text-align: center;
+  width: 6rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+span.workday {
+  display: block;
+  background-color: #8fcef9;
+}
+
+span.inherit {
+  display: block;
+}
+
+.back-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(117, 117, 117, 0.618);
+  z-index: 1000;
+}
+
+.hidden {
+  display: none !important;
+}
+
+a.btn-medisalud-primary {
+  text-decoration: none;
+  margin-right: 0.5rem;
+}
