@@ -1,0 +1,20 @@
+<p-toast position="top-right" />
+
+<header class="app-header">
+  <a routerLink="/Principal">
+    <img src="assets/images/SoftPet.svg" alt="Agenda Veterinaria" class="logo" />
+  </a>
+  <nav class="app-nav">
+    <a routerLink="/Principal" routerLinkActive="active" class="nav-link">Inicio</a>
+    @if (session.isAdmin() || session.isDoctor()) {
+      <a routerLink="/DashBoard" routerLinkActive="active" class="nav-link">Panel</a>
+    }
+    <a routerLink="/Login" routerLinkActive="active" class="nav-link">Admin</a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>
+
+<app-whatsapp-banner />

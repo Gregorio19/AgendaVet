@@ -1,29 +1,30 @@
 <p-toast position="top-right" key="tc" />
 
 <div class="container-agenda">
-  <div class="row container">
-    <div class="form-group col-12">
-      <span>Usuario *</span>
-      <input
-        type="text"
-        class="form-control"
-        [(ngModel)]="usuario"
-      />
-    </div>
+  <div class="page-card page-card--auth">
+    <header class="page-header" style="text-align: center">
+      <h1 class="page-title" style="font-size: 1.5rem">Acceso administrador</h1>
+      <p class="page-subtitle">Ingresa tus credenciales</p>
+    </header>
 
-    <div class="form-group col-12">
-      <span>Contraseña *</span>
-      <input
-        type="password"
-        class="form-control"
-        [(ngModel)]="contrasena"
-      />
-    </div>
+    <div class="row">
+      <div class="form-group col-12">
+        <label for="usuario">Usuario *</label>
+        <input id="usuario" type="text" class="form-control" [(ngModel)]="usuario" />
+      </div>
 
-    <div class="col-12 text-center">
-      <button type="button" class="btn btn-medisalud-primary" (click)="loguear()">
-        Ingresar
-      </button>
+      <div class="form-group col-12">
+        <label for="contrasena">Contraseña *</label>
+        <input id="contrasena" type="password" class="form-control" [(ngModel)]="contrasena" />
+      </div>
+
+      <div class="col-12 text-center" style="margin-top: 1rem">
+        <button type="button" class="btn btn-accent w-100" (click)="loguear()">Ingresar</button>
+      </div>
+
+      <div class="col-12 text-center mt-3">
+        <a routerLink="/Principal">Volver al inicio</a>
+      </div>
     </div>
   </div>
 </div>

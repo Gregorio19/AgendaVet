@@ -19,11 +19,14 @@ import { MapsService } from '../../api/maps.service';
     `
       .map-placeholder {
         height: 200px;
-        background: #dfe5ed;
+        background: linear-gradient(135deg, var(--color-surface) 0%, #e0f2fe 100%);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #667f7f;
+        color: var(--color-text-muted);
+        border-radius: var(--radius-md);
+        border: 1px dashed var(--color-border);
+        font-size: var(--font-size-sm);
       }
     `,
   ],

@@ -20,12 +20,13 @@ import { AppConfigService } from '../../core/config/app-config.service';
         bottom: 1rem;
         right: 1rem;
         max-width: 320px;
-        background: #2d3e50;
-        color: #fff;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+        color: var(--color-text-inverse);
         padding: 1rem 2rem 1rem 1rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
         z-index: 1000;
+        border: 1px solid rgba(255, 255, 255, 0.1);
       }
       .close-btn {
         position: absolute;

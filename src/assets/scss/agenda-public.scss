@@ -1,37 +1,46 @@
-// Clases portadas del sitio legacy (bundle FrontDespliegue) para las páginas
-// públicas de agenda. Se replica el subconjunto de Bootstrap 4 que usaba el
-// legacy (row/col/form-control) sin importar Bootstrap completo.
-// Paleta legacy (misma que general.scss).
-$green: #2d3e50;
-$green-light: #ecf3fd;
-$white: #ffffff;
-$gray-dark: #2a3837;
-$gray-form: #ced4da;
+@import 'tokens';
 
 .container-agenda {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: $green-light;
-  height: calc(100% - 76px);
+  background: linear-gradient(160deg, var(--color-surface) 0%, #e0f2fe 50%, var(--color-surface) 100%);
+  min-height: calc(100vh - var(--header-height));
   width: 100%;
   overflow-y: auto;
+  padding: var(--space-lg) var(--space-md);
 
   &.flex-column {
     flex-direction: column;
   }
 
   .container {
-    background-color: $white;
-    padding: 20px;
+    background-color: var(--color-surface-elevated);
+    padding: var(--space-xl);
     width: 100%;
     max-width: 960px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  h2 {
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
   }
 }
 
 @media (max-width: 575.98px) {
   .container-agenda {
     align-items: flex-start;
+    padding: var(--space-md);
+
+    .container {
+      padding: var(--space-lg) var(--space-md);
+      border-radius: var(--radius-md);
+    }
   }
 }
 
@@ -153,27 +162,16 @@ $gray-form: #ced4da;
   padding-right: 1.5rem !important;
 }
 
-.form-group {
-  margin-bottom: 1rem;
-
-  span,
-  label {
-    display: inline-block;
-    margin-bottom: 0.5rem;
-  }
-}
-
-.text-danger {
-  color: #dc3545;
-  font-size: 0.85rem;
-}
-
 .ml-auto {
   margin-left: auto;
 }
 
 .w-100 {
   width: 100% !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
 }
 
 .mt-5 {
@@ -192,37 +190,7 @@ $gray-form: #ced4da;
   padding-bottom: 0 !important;
 }
 
-// ---- Inputs (Bootstrap .form-control) ----
-.form-control {
-  display: block;
-  width: 100%;
-  height: calc(1.5em + 0.75rem + 2px);
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #495057;
-  background-color: $white;
-  background-clip: padding-box;
-  border: 1px solid $gray-form;
-  border-radius: 0.25rem;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-
-  &:focus {
-    color: #495057;
-    background-color: $white;
-    border-color: #80bdff;
-    outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-  }
-
-  &[readonly] {
-    background-color: #e9ecef;
-    opacity: 1;
-  }
-}
-
-// PrimeNG DatePicker a ancho completo dentro del formulario
+// PrimeNG DatePicker a ancho completo
 .p-datepicker.w-100 {
   display: inline-flex;
   width: 100%;
@@ -233,7 +201,7 @@ $gray-form: #ced4da;
   }
 }
 
-// ---- Grilla de horas (portada de styles.scss legacy) ----
+// ---- Grilla de horas ----
 .InputGroup input[type='radio'] {
   visibility: hidden;
   height: 0;
@@ -246,31 +214,37 @@ $gray-form: #ced4da;
   flex: auto;
   vertical-align: middle;
   text-align: center;
-  background-color: #8fcef9;
-  color: #ffffff;
-  padding: 5px 10px;
-  border-radius: 6px;
-  transition: color 0.1s ease-out, background-color 0.1s ease-in;
+  background-color: #67e8f9;
+  color: var(--color-text-inverse);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
   user-select: none;
   cursor: pointer;
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+
+  &:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
 }
 
 input[type='radio']:checked + .hour_label,
 .hour_label.selected {
-  background-color: $green;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
 }
 
 input[type='radio']:disabled + .hour_label,
 input[type='radio'].full + .hour_label {
-  background-color: #ff1d25;
-  color: #ffffff;
+  background-color: var(--color-occupied);
+  color: var(--color-text-inverse);
   cursor: not-allowed;
-}
-
-.hour_label:hover {
-  background-color: $green;
-  color: #ffffff;
 }
 
 // Indicadores de disponibilidad
@@ -278,115 +252,291 @@ input[type='radio'].full + .hour_label {
   display: flex;
   align-items: center;
   padding: 0 5px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 
   .circle-indicator {
-    height: 20px;
-    width: 20px;
-    border-radius: 50%;
+    height: 14px;
+    width: 14px;
+    border-radius: var(--radius-full);
     margin-right: 3px;
 
     &.libre {
-      background-color: #007ad9;
+      background-color: var(--color-info);
     }
 
     &.seleccionada {
-      background-color: $green;
+      background-color: var(--color-primary);
     }
 
     &.ocupada {
-      background-color: #ff1d25;
+      background-color: var(--color-occupied);
     }
   }
 
   span {
-    color: $gray-dark;
-    font-size: 15px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
     margin-right: 8px;
   }
 }
 
-// Calendario inline estilo legacy (medi_calendar)
+// Calendario inline
 .medi_calendar {
   width: 100%;
 
   .p-datepicker-panel {
-    background-color: $green-light;
+    background-color: var(--color-surface);
     width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
   }
 
   .p-datepicker-header {
-    background-color: $green;
-    color: $white;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
 
     .p-datepicker-title button,
     .p-datepicker-prev-button,
     .p-datepicker-next-button {
-      color: $white;
+      color: var(--color-text-inverse);
     }
   }
 
   .p-datepicker-day {
-    background-color: $white;
-    border-radius: 3px;
-    height: 1.8em;
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-sm);
+    height: 2em;
     width: 2.2em;
     margin: 2px auto;
   }
 
   .p-datepicker-day-selected .workday,
   .p-datepicker-day-selected {
-    background-color: $green;
-    color: $white;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
   }
 
   span.workday {
-    background-color: #8fcef9;
-    color: $white;
+    background-color: #67e8f9;
+    color: var(--color-text-inverse);
     display: flex;
     width: 100%;
     height: 100%;
     align-items: center;
     justify-content: center;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
   }
 }
 
-// ---- Botón siguiente (flecha flotante inferior derecha) ----
+// Botón flotante siguiente
 .btn-siguiente {
-  height: 50px;
-  width: 120px;
-  background-color: $green;
-  border-radius: 30%;
+  height: 52px;
+  width: 52px;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+  border-radius: var(--radius-full);
   display: flex;
   flex-direction: column-reverse;
   justify-content: center;
   align-items: center;
   border: none;
   position: fixed;
-  right: 10px;
-  bottom: 10px;
+  right: 16px;
+  bottom: 16px;
   cursor: pointer;
   z-index: 1100;
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 
   &:focus {
     outline: none;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.4);
   }
 
   i {
-    color: $white;
+    color: var(--color-text-inverse);
+    font-size: 1.25rem;
   }
 
   &:hover {
-    box-shadow: 1px 1px 1px 0px $gray-dark;
-    background-color: $green;
+    transform: scale(1.08);
+    box-shadow: var(--shadow-lg);
 
     &::before {
       content: 'Siguiente';
-      font-size: 17px;
-      color: $white;
-      font-weight: bold;
-      font-family: 'InkFree', cursive;
-      text-transform: uppercase;
+      position: absolute;
+      right: 60px;
+      font-size: 0.875rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      white-space: nowrap;
+      background: var(--color-surface-elevated);
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
     }
   }
+}
+
+// Hero landing
+.hero {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  min-height: calc(100vh - var(--header-height) - 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--color-surface) 0%, #e0f2fe 40%, #f0fdfa 100%);
+  border-radius: var(--radius-lg);
+  margin: -1rem;
+  padding: 4rem 2rem;
+
+  .hero-logo {
+    max-width: 300px;
+    margin-bottom: var(--space-lg);
+    filter: drop-shadow(0 4px 12px rgba(15, 76, 92, 0.15));
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-sm);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-xl);
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    justify-content: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 2rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    transition:
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast),
+      background-color var(--transition-fast);
+    min-width: 180px;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+    color: var(--color-text-inverse);
+    box-shadow: var(--shadow-md);
+
+    &:hover {
+      box-shadow: var(--shadow-lg);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  .btn-secondary {
+    background: var(--color-surface-elevated);
+    color: var(--color-primary);
+    border: 2px solid var(--color-border);
+
+    &:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+}
+
+// Ticket resumen cita
+.ticket-card {
+  .estimado {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+
+    span {
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      color: var(--color-text);
+      display: block;
+    }
+
+    p {
+      color: var(--color-accent);
+      font-weight: 500;
+      margin: var(--space-xs) 0 0;
+    }
+  }
+
+  .form-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-bottom: var(--space-sm);
+
+    label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    span {
+      font-size: var(--font-size-base);
+      font-weight: 600;
+      color: var(--color-text);
+    }
+  }
+
+  .cod-cancelacion {
+    background: var(--color-surface);
+    border: 2px dashed var(--color-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin: var(--space-md) 0;
+    text-align: center;
+
+    span {
+      font-family: monospace;
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .datos-contacto {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+}
+
+.img-tama {
+  width: 25%;
+  max-width: 200px;
+  margin: var(--space-md) 0;
 }

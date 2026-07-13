@@ -2,7 +2,7 @@
 
 @if (cita) {
   <div class="container-agenda d-flex justify-content-center">
-    <div id="ficha" class="row container">
+    <div id="ficha" class="row container ticket-card">
       <div class="col-12">
         <img src="assets/images/SoftPetT.svg" alt="Soft Pet" class="img-tama" />
       </div>
@@ -14,28 +14,28 @@
         </div>
 
         <div class="form-text col-12">
-          <label> CLIENTE </label>
-          <span> {{ cita.Nombremasc }} </span>
+          <label>Cliente</label>
+          <span>{{ cita.Nombremasc }}</span>
         </div>
 
         <div class="form-text col-12">
-          <label> Doctor </label>
-          <span> {{ cita.Doctor }} </span>
+          <label>Doctor</label>
+          <span>{{ cita.Doctor }}</span>
         </div>
 
         <div class="form-text col-12">
-          <label> SEDE </label>
-          <span> {{ cita.Sucursal }} </span>
+          <label>Sede</label>
+          <span>{{ cita.Sucursal }}</span>
         </div>
 
         <div class="form-text col-12">
-          <label> Ubicada en </label>
-          <span> {{ cita.Direccion }} </span>
+          <label>Ubicada en</label>
+          <span>{{ cita.Direccion }}</span>
         </div>
 
         <div class="form-text col-12">
-          <label> Área de </label>
-          <span> {{ cita.Especialidad }} </span>
+          <label>Área de</label>
+          <span>{{ cita.Especialidad }}</span>
         </div>
 
         <div class="col-12 my-3">
@@ -45,21 +45,22 @@
           </span>
         </div>
 
-        <div class="col-12 px-4">
-          <span> Cod Cancelacion: {{ cita.codigoCita }} </span>
+        <div class="col-12 cod-cancelacion">
+          <label>Código de cancelación</label>
+          <span>{{ cita.codigoCita }}</span>
         </div>
 
         <div class="col-12 px-4">
-          <span> Nota al médico </span>
-          <label>{{ cita.descripcion }}</label>
+          <label>Nota al médico</label>
+          <span>{{ cita.descripcion || '—' }}</span>
         </div>
       </div>
 
       <div class="col-12 datos-contacto">
         <div class="row">
-          <span class="col-12"> Teléfono : +56(2) 2789 2830 </span>
-          <span class="col-12"> Whatsapp: +56 9 9188 7304 </span>
-          <span class="col-12"> Dirección : Av. Aeropuerto #7500, Cerrillos </span>
+          <span class="col-12">Teléfono: +56(2) 2789 2830</span>
+          <span class="col-12">Whatsapp: +56 9 9188 7304</span>
+          <span class="col-12">Dirección: Av. Aeropuerto #7500, Cerrillos</span>
         </div>
       </div>
 

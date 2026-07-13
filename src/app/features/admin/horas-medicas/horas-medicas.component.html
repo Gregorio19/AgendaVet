@@ -4,8 +4,14 @@
   </div>
 }
 
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="page-title">Horas médicas</h1>
+    <p class="page-subtitle">Consulta los horarios registrados en el sistema</p>
+  </header>
+
 @if (horas) {
-  <div>
+  <div class="w-100">
     <p-table
       #dt
       sortMode="multiple"
@@ -65,3 +71,4 @@
     </p-table>
   </div>
 }
+</div>

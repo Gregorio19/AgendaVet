@@ -1,41 +1,48 @@
 <div class="container-agenda">
-  <div class="row container">
+  <div class="page-card page-card--auth">
     <p-toast position="top-right" key="tc" />
 
-    <div class="form-group col-12">
-      <span for="Usuario">Rut Doctor *</span>
-      <input
-        id="Usuario"
-        type="text"
-        class="form-control"
-        [(ngModel)]="usuario"
-        (blur)="onRutBlur()"
-      />
-    </div>
+    <header class="page-header" style="text-align: center">
+      <h1 class="page-title" style="font-size: 1.5rem">Login Doctor</h1>
+      <p class="page-subtitle">Acceso para profesionales</p>
+    </header>
 
-    <div class="form-group col-12">
-      <span for="Contrasena">Contraseña *</span>
-      <input
-        id="Contrasena"
-        type="password"
-        class="form-control"
-        [(ngModel)]="contrasena"
-      />
-    </div>
+    <div class="row">
+      <div class="form-group col-12">
+        <label for="Usuario">Rut Doctor *</label>
+        <input
+          id="Usuario"
+          type="text"
+          class="form-control"
+          [(ngModel)]="usuario"
+          (blur)="onRutBlur()"
+        />
+      </div>
 
-    <div class="col-12 text-center">
-      <button
-        type="button"
-        class="btn btn-medisalud-primary"
-        [disabled]="loading()"
-        (click)="ingresar()"
-      >
-        Ingresar
-      </button>
-    </div>
+      <div class="form-group col-12">
+        <label for="Contrasena">Contraseña *</label>
+        <input
+          id="Contrasena"
+          type="password"
+          class="form-control"
+          [(ngModel)]="contrasena"
+        />
+      </div>
 
-    <div class="col-12 text-center mt-3">
-      <a routerLink="/Principal">Volver</a>
+      <div class="col-12 text-center" style="margin-top: 1rem">
+        <button
+          type="button"
+          class="btn btn-accent w-100"
+          [disabled]="loading()"
+          (click)="ingresar()"
+        >
+          Ingresar
+        </button>
+      </div>
+
+      <div class="col-12 text-center mt-3">
+        <a routerLink="/Principal">Volver al inicio</a>
+      </div>
     </div>
   </div>
 </div>

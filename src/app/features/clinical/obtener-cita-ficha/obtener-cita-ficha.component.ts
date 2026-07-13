@@ -10,24 +10,8 @@ import { ToastService } from '../../../shared/services/toast.service';
   selector: 'app-obtener-cita-ficha',
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink, InputText, Button],
-  template: `
-    <div class="crud-page">
-      <h2>Obtener cita para ficha</h2>
-      <form [formGroup]="form" (ngSubmit)="buscar()">
-        <input pInputText formControlName="codAge" placeholder="Código cita" />
-        <p-button type="submit" label="Buscar cita" />
-      </form>
-      @if (cita()) {
-        <div class="cita-info">
-          <p>Cita encontrada. Puede crear ficha o iniciar videollamada.</p>
-          <p-button label="Crear ficha" (onClick)="irFicha()" />
-          <p-button label="Videollamada" (onClick)="irVideo()" severity="help" />
-        </div>
-      }
-      <a routerLink="/DashBoard">Volver</a>
-    </div>
-  `,
-  styles: ['.crud-page { max-width: 480px; margin: 0 auto; } .cita-info { background: #fff; padding: 1rem; margin: 1rem 0; border-radius: 4px; }'],
+  templateUrl: './obtener-cita-ficha.component.html',
+  styleUrl: './obtener-cita-ficha.component.scss',
 })
 export class ObtenerCitaFichaComponent {
   private readonly fb = inject(FormBuilder);

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { AgendaApiService } from '../../../api/agenda-api.service';
@@ -13,7 +13,7 @@ import { SessionStore } from '../../../core/stores/session.store';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, Toast],
+  imports: [FormsModule, Toast, RouterLink],
   providers: [MessageService],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',

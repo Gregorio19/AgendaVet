@@ -5,7 +5,7 @@
 
 h2,
 h3 {
-  color: #2d3e50;
+  color: var(--color-text);
 }
 
 .back-screen {
@@ -15,68 +15,80 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
 }
 
-$green: #2d3e50;
-$green-light: #ecf3fd;
-$white: #ffffff;
-$gray-dark: #2a3837;
-$gray-light: #667f7f;
-$bg-icon: #c8cecd;
-
 .agenda {
-  min-height: calc(100vh - 76px);
+  min-height: calc(100vh - var(--header-height));
+  margin: calc(-1 * var(--space-md));
 
   > .row {
-    min-height: calc(100vh - 76px);
+    min-height: calc(100vh - var(--header-height));
 
     .box-data {
-      background-color: $green-light;
-      border-right: 11px solid $green;
+      background: var(--color-surface-elevated);
+      box-shadow: var(--shadow-md);
       overflow-y: auto;
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
 
       .resumen {
-        padding: 15px;
+        padding: var(--space-lg) var(--space-md);
 
         .title-resumen {
+          margin-bottom: var(--space-md);
+          padding-bottom: var(--space-sm);
+          border-bottom: 2px solid var(--color-accent);
+
           h4 {
-            color: $gray-light;
-            margin-bottom: 0;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+            font-size: var(--font-size-sm);
+            font-weight: 700;
+            letter-spacing: 0.1em;
           }
 
           p {
-            font-size: 12px;
-            color: $gray-light;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-muted);
+            margin: 0;
           }
         }
 
         .datos-paciente {
           label {
-            font-size: 12px;
-            letter-spacing: 0.2em;
-            color: $gray-light;
+            font-size: 0.6875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
           }
 
           span {
-            font-size: 16px;
-            color: $gray-dark;
+            font-size: var(--font-size-base);
+            color: var(--color-text);
           }
 
           .div-outline {
-            background: $white;
-            box-shadow: 1px 1px 1px 0 $gray-dark;
-            border-radius: 3px;
-            min-height: 35px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            min-height: 36px;
             display: flex;
             align-items: center;
-            padding: 0 10px;
+            padding: 0 2rem 0 0.75rem;
             position: relative;
 
             .pi-times {
               position: absolute;
               right: 10px;
               cursor: pointer;
+              color: var(--color-text-muted);
+
+              &:hover {
+                color: var(--color-danger);
+              }
             }
           }
         }
@@ -84,36 +96,40 @@ $bg-icon: #c8cecd;
     }
 
     .box-selected {
-      padding: 15px;
+      padding: var(--space-lg);
 
       .user_icon {
-        width: 48px;
-        border-radius: 50%;
-        background-color: $bg-icon;
+        width: 64px;
+        height: 64px;
+        border-radius: var(--radius-full);
+        background-color: var(--color-border);
+        object-fit: cover;
       }
 
       .doctor-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-      }
-
-      .selectuser.user_icon {
-        width: 100%;
-        height: auto;
+        gap: var(--space-md);
       }
 
       .user_selected {
+        background: var(--color-surface-elevated);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--color-border);
+
         h3 {
-          font-size: 18px;
-          color: $gray-dark;
+          font-size: var(--font-size-lg);
+          color: var(--color-text);
           margin: 0;
         }
 
         h5 {
-          font-size: 11px;
-          letter-spacing: 0.2em;
-          color: $gray-light;
+          font-size: 0.6875rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--color-accent);
         }
       }
     }
@@ -121,13 +137,28 @@ $bg-icon: #c8cecd;
 }
 
 .map-placeholder {
-  height: 150px;
-  background: #dfe5ed;
+  height: 160px;
+  background: linear-gradient(135deg, var(--color-surface) 0%, #e0f2fe 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $gray-light;
-  font-size: 13px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+}
+
+@media (max-width: 767.98px) {
+  .agenda > .row {
+    flex-direction: column-reverse;
+
+    .box-data {
+      position: relative;
+      top: 0;
+      height: auto;
+      border-top: 3px solid var(--color-accent);
+    }
+  }
 }
 
 .indicators-row {

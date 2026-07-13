@@ -1,0 +1,31 @@
+<div class="page-container">
+  <div class="page-card page-card--narrow">
+    <header class="page-header">
+      <h1 class="page-title">Obtener cita para ficha</h1>
+      <p class="page-subtitle">Busca una cita por código para crear ficha o videollamada</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="buscar()" class="search-form">
+      <div class="form-group">
+        <label for="codAge">Código cita</label>
+        <input id="codAge" pInputText formControlName="codAge" placeholder="Ingrese código de cita" class="w-100" />
+      </div>
+      <p-button type="submit" label="Buscar cita" icon="pi pi-search" styleClass="w-100" />
+    </form>
+
+    @if (cita()) {
+      <div class="cita-result">
+        <i class="pi pi-check-circle"></i>
+        <p>Cita encontrada. Puede crear ficha o iniciar videollamada.</p>
+        <div class="cita-actions">
+          <p-button label="Crear ficha" icon="pi pi-file" (onClick)="irFicha()" />
+          <p-button label="Videollamada" icon="pi pi-video" severity="help" (onClick)="irVideo()" />
+        </div>
+      </div>
+    }
+
+    <div class="page-footer">
+      <a routerLink="/DashBoard"><i class="pi pi-arrow-left"></i> Volver al panel</a>
+    </div>
+  </div>
+</div>

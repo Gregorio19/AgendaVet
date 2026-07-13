@@ -1,0 +1,81 @@
+@import '../tokens';
+
+.ui-table-customers {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--color-surface-elevated);
+
+  .p-datatable-header {
+    background-color: var(--color-surface-elevated);
+    border: 0;
+    padding: var(--space-md) var(--space-lg);
+    text-align: left;
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .p-datatable-thead > tr > th {
+    border: 0;
+    text-align: left;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    padding: 0.875rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .p-datatable-tbody > tr {
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+
+    &:hover {
+      background-color: rgba(20, 184, 166, 0.08) !important;
+    }
+
+    &:nth-child(even) {
+      background-color: var(--color-surface);
+    }
+
+    > td {
+      border: 0;
+      padding: 0.75rem 1rem;
+      color: var(--color-text);
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  .p-paginator {
+    background-color: var(--color-surface);
+    border: 0;
+    padding: var(--space-md);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+
+  .p-paginator-page.p-paginator-page-selected {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-sm);
+  }
+
+  .ui-table-globalfilter-container {
+    float: right;
+
+    input {
+      width: 220px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      padding: 0.375rem 0.75rem;
+
+      &:focus {
+        border-color: var(--color-accent);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+      }
+    }
+  }
+}
